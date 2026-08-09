@@ -60,7 +60,7 @@ export default function shopifyHTML (options: Required<Options>): Plugin {
 
               if (frontendUrl !== '') {
                 tunnelUrl = frontendUrl
-                isTTY() && renderInfo({ body: `${viteDevServerUrl} is tunneled to ${tunnelUrl}` })
+                if (isTTY()) renderInfo({ body: `${viteDevServerUrl} is tunneled to ${tunnelUrl}` })
                 return
               }
 
@@ -71,7 +71,7 @@ export default function shopifyHTML (options: Required<Options>): Plugin {
               })
               tunnelClient = hook.valueOrAbort()
               tunnelUrl = await pollTunnelUrl(tunnelClient)
-              isTTY() && renderInfo({ body: `${viteDevServerUrl} is tunneled to ${tunnelUrl}` })
+              if (isTTY()) renderInfo({ body: `${viteDevServerUrl} is tunneled to ${tunnelUrl}` })
               const viteTagSnippetContent = viteTagSnippetPrefix(config) + viteTagSnippetDev(
                 tunnelUrl, options.entrypointsDir, reactPlugin, options.themeHotReload
               )
@@ -303,8 +303,7 @@ function isIpv6 (address: AddressInfo): boolean {
   return address.family === 'IPv6' ||
     // In node >=18.0 <18.4 this was an integer value. This was changed in a minor version.
     // See: https://github.com/laravel/vite-plugin/issues/103
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-expect-error-next-line
+    // @ts-expect-error -- address.family was numeric (6/4) in Node 18.0–18.4
     address.family === 6
 }
 

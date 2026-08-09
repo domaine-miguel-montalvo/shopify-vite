@@ -37,7 +37,7 @@ describe('vite-plugin-shopify:liquid-no-refresh', () => {
       server: mockServer
     }
 
-    const handler = (plugin.handleHotUpdate as any).handler || plugin.handleHotUpdate
+    const handler = (plugin.handleHotUpdate as unknown as { handler: typeof plugin.handleHotUpdate }).handler || plugin.handleHotUpdate
     const result = handler(ctx)
 
     // Should return the importers of the first module and the remaining modules
@@ -68,7 +68,7 @@ describe('vite-plugin-shopify:liquid-no-refresh', () => {
       server: mockServer
     }
 
-    const handler = (plugin.handleHotUpdate as any).handler || plugin.handleHotUpdate
+    const handler = (plugin.handleHotUpdate as unknown as { handler: typeof plugin.handleHotUpdate }).handler || plugin.handleHotUpdate
     const result = handler(ctx)
 
     // Should be undefined for non-liquid files (default behavior)
