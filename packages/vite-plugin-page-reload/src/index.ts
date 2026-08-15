@@ -8,7 +8,7 @@ function getShortName (file: string, root: string): string {
   return file.startsWith(root + '/') ? path.posix.relative(root, file) : file
 }
 
-const debounce = <T extends (...args: any[]) => void>(callback: T, time: number): (...args: Parameters<T>) => void => {
+const debounce = <T extends (...args: unknown[]) => void>(callback: T, time: number): (...args: Parameters<T>) => void => {
   let timer: ReturnType<typeof setTimeout> | null
   return (...args: Parameters<T>) => {
     if (timer !== null) {
@@ -16,7 +16,7 @@ const debounce = <T extends (...args: any[]) => void>(callback: T, time: number)
       timer = null
     }
     timer = setTimeout(() => {
-      callback.apply(null, args)
+      callback(...args)
     }, time)
   }
 }
